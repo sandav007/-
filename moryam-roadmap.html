@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תוכנית סביבת העבודה של מור ים</title>
+<meta name="claude:search" content="מסמך תוכנית (PRD) חזותי בעברית לבניית סביבת עבודה: חזון, פילוסופה, קו רכבת רוחבי של חמישה שלבים עם תאריכים, משימות לפי אחראי, מה כל שלב נותן ומתי הוא נחשב גמור. לוחצים על תחנה ורואים את הפרטים שלה.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#12151b,#eef1f5);--soft:light-dark(#5b6270,#a3abb8);--card:light-dark(#f4f6f8,#171c24);--dark:light-dark(#12151b,#e9edf3);--rail:light-dark(#dde1e7,#2a313c);
+--c0:#5b6270;--c1:#ffb400;--c2:#7c3aed;--c3:#00a05a;--c4:#e6261f;--you:#0a5cff;--cl:#e6261f;--both:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,50px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1300px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,48px);line-height:1.05;font-weight:800;margin:0 0 10px}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 10px;font-weight:800}
+h3{margin:0}
+.lead{margin:0;color:var(--soft);max-width:72ch;font-size:18px}
+.scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin-top:16px}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;padding:8px 16px;border-radius:999px;background:var(--card)}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--you);outline-offset:3px}
+/* metro */
+.metro{overflow-x:auto;margin-top:22px;padding-bottom:6px}
+.line{position:relative;min-width:920px;height:200px}
+.rail{position:absolute;top:58px;right:4%;left:4%;height:14px;border-radius:7px;background:var(--rail)}
+.fill{position:absolute;inset:0 0 0 auto;width:0;border-radius:7px;background:linear-gradient(to left,var(--c0),var(--c1));transition:width 1.6s ease}
+.st{position:absolute;top:30px;width:170px;transform:translateX(50%);text-align:center;background:none;border:0;padding:0}
+.st .dot{display:block;margin:0 auto;width:70px;height:70px;border-radius:50%;background:var(--bg);border:8px solid var(--c);display:grid;place-items:center;font-weight:800;font-size:24px;transition:transform .25s}
+.st[aria-pressed=true] .dot{background:var(--c);color:#fff;transform:scale(1.12)}
+.st strong{display:block;margin-top:10px;font-size:18px;line-height:1.2}
+.st small{display:block;color:var(--soft);font-size:14px}
+.here{position:absolute;top:-6px;right:0;transform:translateX(50%);background:var(--you);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px;white-space:nowrap;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(50%,-5px)}}
+/* detail */
+.detail{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);border-radius:24px;padding:clamp(18px,3vw,32px);background:var(--card);border-top:10px solid var(--c);margin-top:8px}
+@media(max-width:860px){.detail{grid-template-columns:minmax(0,1fr)}}
+.detail h3{font-size:clamp(22px,2.6vw,30px);line-height:1.15}
+.when{color:var(--soft);margin:4px 0 14px;font-weight:700}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tasks li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:start;background:var(--bg);border-radius:14px;padding:10px 12px}
+.who{font-size:14px;font-weight:700;color:#fff;border-radius:8px;padding:2px 0;text-align:center}
+.box{background:var(--bg);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.box b{display:block;font-size:15px;color:var(--soft);margin-bottom:2px}
+.box p{margin:0;font-size:17px}
+.dep{border:3px dashed var(--c1)}
+/* philosophy */
+.phil{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.phil div{border-radius:18px;padding:16px;background:var(--card)}
+.phil strong{display:block;font-size:19px;line-height:1.25}
+.phil span{color:var(--soft);font-size:15px}
+.phil i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--dark);color:var(--bg);font-weight:800;margin-bottom:8px}
+/* two columns today/after */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two div{border-radius:20px;padding:18px}
+.two ul{margin:8px 0 0;padding:0 1.2em 0 0;display:grid;gap:6px}
+.can{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.can div{border-right:6px solid var(--cl);padding:4px 14px 4px 0}
+.can strong{display:block}
+.can span{color:var(--soft);font-size:15px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;color:var(--soft);margin-bottom:10px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--k);margin-left:6px;vertical-align:-2px}
+.next{background:var(--you);color:#fff}
+.next h2{color:#fff}
+.next ol{margin:0;padding:0 1.3em 0 0;display:grid;gap:8px;font-size:19px;font-weight:500}
+.small{font-size:14px;color:var(--soft);margin-top:10px}
+@media(prefers-reduced-motion:reduce){.fill,.st .dot{transition:none}.here{animation:none}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+  <h1>תוכנית: סביבת עבודה אחת למור ים</h1>
+  <p class="lead"><b>החזון:</b> כל מה שנבנה במור ים נשמר, מתחבר ולא מתחיל מאפס. כל מספר נולד במקום אחד. אוטומציות עושות את העבודה החוזרת, ואתה מחליט.</p>
+
+  <div class="metro"><div class="line" id="line">
+    <div class="rail"><div class="fill" id="fill"></div></div>
+  </div></div>
+
+  <div class="detail" id="detail"></div>
+  <p class="small">התאריכים הם הערכה, בקצב רגוע, בלי לעצור את העבודה השוטפת. שלב 3 תלוי בסיום הגשר לחשבשבת.</p>
+
+  <nav class="scroll" aria-label="קישורים לחלקים">
+    <a href="#phil">הפילוסופיה</a><a href="#today">היום מול אחרי</a><a href="#can">מה אני עושה בשבילך</a><a href="#next">מתחילים</a>
+  </nav>
+</div></section>
+
+<section class="band" id="phil" style="background:var(--card)"><div class="wrap">
+  <h2>הפילוסופיה: שבעה כללים שמחזיקים את כל הבניין</h2>
+  <div class="phil" id="philList"></div>
+</div></section>
+
+<section class="band" id="today"><div class="wrap">
+  <h2>איך זה מתחבר לאיך שאתה עובד היום</h2>
+  <div class="two">
+    <div style="background:var(--card)">
+      <h3>נשאר כמו היום</h3>
+      <ul>
+        <li>מתייעץ וחושב איתי בצ'אט הרגיל.</li>
+        <li>סרטונים ותוכן: ‏Higgsfield ו-ElevenLabs, בצ'אט.</li>
+        <li>‏Chrome בשביל מוביליטי ואור שר, צפייה בלבד.</li>
+        <li>‏Lovable לעיצוב גדול של מסכים חדשים.</li>
+        <li>לוח המשימות ב-Airtable וסיכום הערב.</li>
+      </ul>
+    </div>
+    <div style="background:var(--dark);color:var(--bg)">
+      <h3>עובר למוסך (Claude Code)</h3>
+      <ul>
+        <li>כל חישוב שחוזר על עצמו: התראות, מכירות, קצב.</li>
+        <li>תיקונים קטנים בקוד של Field והאתר, בלי קרדיטים של Lovable.</li>
+        <li>אוטומציות שרצות לבד וזוכרות.</li>
+        <li>ספר החוקים, יומן ההחלטות ומפת המערכת, כקבצים.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="can" style="background:var(--card)"><div class="wrap">
+  <h2>מה אני יכול לעשות בשבילך</h2>
+  <div class="can" id="canList"></div>
+  <h3 style="margin-top:24px">ומה רק אתה יכול</h3>
+  <div class="can" style="margin-top:10px">
+    <div style="border-color:var(--you)"><strong>לתת הרשאות</strong><span>חיבור GitHub, לחיצה על Authorize, יצירת מאגר בטופס.</span></div>
+    <div style="border-color:var(--you)"><strong>להזין מפתחות</strong><span>בטופס מאובטח. אני לא רואה אותם.</span></div>
+    <div style="border-color:var(--you)"><strong>לאשר</strong><span>כל שינוי במסד הנתונים, כל חוק חדש וכל הוצאה של קרדיטים.</span></div>
+    <div style="border-color:var(--you)"><strong>לדבר עם אנשים</strong><span>המפתח של הגשר, הלוגיסטיקה, המנכ"ל. ממה שאתה מביא אני כותב חוקים.</span></div>
+  </div>
+</div></section>
+
+<section class="band next" id="next"><div class="wrap">
+  <h2>מתחילים: שלושת הצעדים הראשונים</h2>
+  <ol>
+    <li>אתה מחבר את GitHub (שני קישורים, דקה וחצי).</li>
+    <li>אני מציע ליצור את סביבת "moryam" ואת המאגר moryam-core, ואתה מאשר בכרטיס.</li>
+    <li>אני כותב את התיק הראשון (CLAUDE.md, מפה, יומן החלטות, מילון), ואתה קורא ומאשר.</li>
+  </ol>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WHO={you:['אתה','var(--you)'],cl:['Claude','var(--cl)'],both:['יחד','var(--both)']};
+const PH=[
+ {n:'0',h:'יסודות',w:'השבוע · 20.12 עד 27.12',c:'var(--c0)',
+  goal:'לפתוח את המוסך: גישה ל-GitHub, סביבה, ומאגר המוח עם התיק הראשון.',
+  tasks:[['you','לחבר את GitHub ולהתקין את Claude GitHub App'],['cl','להציע סביבת "moryam" עם כתובות השרתים, ואתה מאשר בכרטיס'],['you','ליצור את המאגר moryam-core בטופס שאני שולח'],['cl','לכתוב CLAUDE.md, מפת מערכת, יומן החלטות ומילון (חשבונית ריכוז, 542 ועוד)'],['you','לקרוא ולאשר את התיק']],
+  gives:'כל סשן חדש מתחיל כשהוא כבר יודע את הכללים שלך. נגמר "להסביר הכול מחדש".',
+  done:'אני מעלה קובץ ל-moryam-core, ובסשן חדש אני יודע לצטט את הכללים שלך בלי שתגיד.'},
+ {n:'1',h:'פיילוט: התראות הזמנה',w:'מ-28.12 עד אמצע ינואר',c:'var(--c1)',
+  goal:'להוכיח שהשיטה עובדת על הפרויקט שהכי צריך אותה.',
+  tasks:[['cl','להעביר את חישוב התחזית לקובץ קבוע אחד'],['both','להעביר את ספר החוקים לקובץ. כל חוק עם תאריך וסיבה'],['you','להביא חוקים מהשיחות עם הלוגיסטיקה ומההקלטות מהרכש'],['cl','משימה מתוזמנת: אחרי כל עדכון של הגיליון, תחזית והשוואה לסבב הקודם'],['you','לאשר או לדחות חוקים חדשים שהסוכן מציע']],
+  gives:'אותה תחזית בכל פעם. אחוז הצלחה שנמדד לבד. אתה רואה אם משתפרים.',
+  done:'שלושה סבבים נרשמו אוטומטית, עם אחוז הצלחה ודוח "משתפרים או לא".'},
+ {n:'2',h:'חיבור האפליקציות',w:'ינואר',c:'var(--c2)',
+  goal:'לחבר את אפליקציות Lovable ל-GitHub, כדי שאוכל לתקן בלי קרדיטים.',
+  tasks:[['you','בהגדרות Field ב-Lovable: לחבר ל-GitHub (כפתור אחד)'],['cl','לכתוב CLAUDE.md ל-Field מכל ההחלטות שקיבלת'],['both','תיקון ראשון קטן דרך המוסך, ולבדוק שהוא מופיע ב-Lovable'],['you','אותו דבר ל-moryam.online ולטופס הלקוחות']],
+  gives:'תיקונים, לוגיקה וחישובים בלי קרדיטים של Lovable. ‏Lovable נשאר לעיצוב גדול.',
+  done:'שינוי שעשיתי בקוד מופיע אצלך ב-Lovable, ולא ירד אף קרדיט.'},
+ {n:'3',h:'מוח משותף',w:'סוף ינואר – פברואר',c:'var(--c3)',dep:'תלוי בסיום הגשר לחשבשבת (שלב 1, קריאה בלבד)',
+  goal:'כל מספר נולד פעם אחת, וכל המוצרים קוראים אותו.',
+  tasks:[['cl','להציע תצוגות מוכנות ב-moryam-data: מכירות לסניף ולסוכן, קצב, רדומים'],['you','לאשר לפני שנוצר משהו בשרת'],['cl','לחבר את Field ואת דשבורד המנכ"ל לאותן תצוגות'],['cl','בדיקת גשר בכל לילה, שנכנסת לסיכום הערב']],
+  gives:'אותו מספר ב-Field ובדשבורד. אם הגשר נשבר, אתה יודע באותו ערב.',
+  done:'סוכן ומנכ"ל רואים מספר זהה לאותו סניף, ובדיקת הלילה רצה שבוע ברצף.'},
+ {n:'4',h:'סוכנים והרחבה',w:'מרץ ואילך',c:'var(--c4)',
+  goal:'לבנות על הבסיס סוכנים חכמים, ולפתוח לאנשים נוספים.',
+  tasks:[['cl','סוכן רכש לומד, עם זיכרון בקבצים ותדריך לאיש הרכש החדש'],['cl','הידע של בוט האתר יושב במוח'],['both','הזמנה מוצעת לכל סניף ב-Field'],['you','משתמשים, התחברויות והרשאות: רק בסוף, כשהכול עובד']],
+  gives:'המערכת עובדת בשבילך: ממליצה, לומדת ומדווחת. אתה מנהל ומחליט.',
+  done:'לפחות סוכן אחד רץ לבד חודש ומשתפר בעצמו לפי הדוחות.'}
+];
+const N=PH.length;
+$('line').insertAdjacentHTML('beforeend',PH.map((p,i)=>`<button class="st" id="st${i}" style="right:${4+i*(92/(N-1))}%;--c:${p.c}" aria-pressed="false"><span class="dot">${p.n}</span><strong>${esc(p.h)}</strong><small>${esc(p.w)}</small></button>`).join('')+`<span class="here" style="right:4%">אתה כאן</span>`);
+function show(i){
+  const p=PH[i];PH.forEach((_,k)=>$('st'+k).setAttribute('aria-pressed',k===i));
+  $('detail').style.setProperty('--c',p.c);
+  $('detail').innerHTML=`<div><h3>שלב ${p.n}: ${esc(p.h)}</h3><div class="when">${esc(p.w)}</div>
+   <div class="legend"><span style="--k:var(--you)">אתה</span><span style="--k:var(--cl)">Claude</span><span style="--k:var(--both)">יחד</span></div>
+   <ul class="tasks">${p.tasks.map(([w,t])=>`<li><span class="who" style="background:${WHO[w][1]}">${WHO[w][0]}</span><span>${esc(t)}</span></li>`).join('')}</ul></div>
+   <div><div class="box"><b>המטרה</b><p>${esc(p.goal)}</p></div><div class="box"><b>מה זה נותן לך</b><p>${esc(p.gives)}</p></div><div class="box"><b>גמור כש...</b><p>${esc(p.done)}</p></div>${p.dep?`<div class="box dep"><b>תלות</b><p>${esc(p.dep)}</p></div>`:''}</div>`;
+}
+PH.forEach((_,i)=>$('st'+i).onclick=()=>show(i));
+show(0);
+requestAnimationFrame(()=>setTimeout(()=>$('fill').style.width='6%',200));
+
+const PHIL=[
+ ['מקור אמת אחד','כל מספר מחושב במקום אחד, וכל המוצרים קוראים אותו.'],
+ ['כתוב פעם אחת, שמור לתמיד','חישוב, חוק או החלטה נשמרים בקובץ, לא בראש של שיחה.'],
+ ['פיילוט לפני הרחבה','מוכיחים על פרויקט אחד, ורק אז מעתיקים לשאר.'],
+ ['אדם מאשר בסוף','הזמנות, כסף ושינויים בשרת עוברים דרכך.'],
+ ['צ\'אט לחשוב, מוסך לבנות','כל עבודה בכלי שמתאים לה.'],
+ ['מעט אוטומציות, ברורות','לכל אחת תפקיד, שעה ובעלים. אין אוטומציה בשביל אוטומציה.'],
+ ['תיעוד חי','כל החלטה נכנסת ליומן ההחלטות: מה, מתי ולמה.']
+];
+$('philList').innerHTML=PHIL.map(([a,b],i)=>`<div><i>${i+1}</i><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join('');
+
+const CAN=[
+ ['לבנות ולתקן קוד','סקריפטים, חישובים ותיקונים ב-Field ובאתר.'],
+ ['לקרוא את השרת','סריקה מלאה של moryam-data ושאר הפרויקטים.'],
+ ['להריץ לפי שעון','משימות מתוזמנות: תחזית, בדיקת לילה, סיכום ערב.'],
+ ['לכתוב ולתחזק תיעוד','התיק, המפה, יומן ההחלטות וספר החוקים.'],
+ ['להציע ולהסביר','לפני כל דבר גדול: מה, למה ומה המחיר.'],
+ ['לבדוק את עצמי','להריץ, לצלם מסך ולבדוק לפני שאני מראה לך.']
+];
+$('canList').innerHTML=CAN.map(([a,b])=>`<div><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
