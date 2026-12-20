@@ -41,6 +41,7 @@ button:focus-visible{outline:3px solid var(--you);outline-offset:3px}
 .detail h3{font-size:clamp(22px,2.6vw,30px);line-height:1.15}
 .when{color:var(--soft);margin:4px 0 14px;font-weight:700}
 .tasks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tasks li.ok{opacity:.75}.tasks li.ok span:last-child{text-decoration:line-through}.ok-mark{color:var(--c3);font-weight:800;margin-left:6px}
 .tasks li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:start;background:var(--bg);border-radius:14px;padding:10px 12px}
 .who{font-size:14px;font-weight:700;color:#fff;border-radius:8px;padding:2px 0;text-align:center}
 .box{background:var(--bg);border-radius:16px;padding:14px 16px;margin-bottom:12px}
@@ -148,7 +149,7 @@ const WHO={you:['אתה','var(--you)'],cl:['Claude','var(--cl)'],both:['יחד',
 const PH=[
  {n:'0',h:'יסודות',w:'השבוע · 20.12 עד 27.12',c:'var(--c0)',
   goal:'לפתוח את המוסך: גישה ל-GitHub, סביבה, ומאגר המוח עם התיק הראשון.',
-  tasks:[['you','לחבר את GitHub ולהתקין את Claude GitHub App'],['cl','להציע סביבת "moryam" עם כתובות השרתים, ואתה מאשר בכרטיס'],['you','ליצור את המאגר moryam-core בטופס שאני שולח'],['cl','לכתוב CLAUDE.md, מפת מערכת, יומן החלטות ומילון (חשבונית ריכוז, 542 ועוד)'],['you','לקרוא ולאשר את התיק']],
+  tasks:[['you','לחבר את GitHub ולהתקין את Claude GitHub App',1],['you','ליצור את המאגר moryam-core',1],['cl','לחבר את moryam-core לסשן ולבדוק שמירה ל-GitHub',1],['cl','להציע סביבת "moryam" עם כתובות השרתים, ואתה מאשר בכרטיס'],['cl','לכתוב CLAUDE.md, מפת מערכת, יומן החלטות ומילון (חשבונית ריכוז, 542 ועוד)'],['you','לקרוא ולאשר את התיק']],
   gives:'כל סשן חדש מתחיל כשהוא כבר יודע את הכללים שלך. נגמר "להסביר הכול מחדש".',
   done:'אני מעלה קובץ ל-moryam-core, ובסשן חדש אני יודע לצטט את הכללים שלך בלי שתגיד.'},
  {n:'1',h:'פיילוט: התראות הזמנה',w:'מ-28.12 עד אמצע ינואר',c:'var(--c1)',
@@ -173,18 +174,18 @@ const PH=[
   done:'לפחות סוכן אחד רץ לבד חודש ומשתפר בעצמו לפי הדוחות.'}
 ];
 const N=PH.length;
-$('line').insertAdjacentHTML('beforeend',PH.map((p,i)=>`<button class="st" id="st${i}" style="right:${4+i*(92/(N-1))}%;--c:${p.c}" aria-pressed="false"><span class="dot">${p.n}</span><strong>${esc(p.h)}</strong><small>${esc(p.w)}</small></button>`).join('')+`<span class="here" style="right:4%">אתה כאן</span>`);
+$('line').insertAdjacentHTML('beforeend',PH.map((p,i)=>`<button class="st" id="st${i}" style="right:${4+i*(92/(N-1))}%;--c:${p.c}" aria-pressed="false"><span class="dot">${p.n}</span><strong>${esc(p.h)}</strong><small>${esc(p.w)}</small></button>`).join('')+`<span class="here" style="right:9%">אתה כאן · חצי משלב 0</span>`);
 function show(i){
   const p=PH[i];PH.forEach((_,k)=>$('st'+k).setAttribute('aria-pressed',k===i));
   $('detail').style.setProperty('--c',p.c);
   $('detail').innerHTML=`<div><h3>שלב ${p.n}: ${esc(p.h)}</h3><div class="when">${esc(p.w)}</div>
    <div class="legend"><span style="--k:var(--you)">אתה</span><span style="--k:var(--cl)">Claude</span><span style="--k:var(--both)">יחד</span></div>
-   <ul class="tasks">${p.tasks.map(([w,t])=>`<li><span class="who" style="background:${WHO[w][1]}">${WHO[w][0]}</span><span>${esc(t)}</span></li>`).join('')}</ul></div>
+   <ul class="tasks">${p.tasks.map(([w,t,ok])=>`<li${ok?' class="ok"':''}><span class="who" style="background:${WHO[w][1]}">${WHO[w][0]}</span><span>${ok?'<b class="ok-mark">✓ בוצע</b> ':''}${esc(t)}</span></li>`).join('')}</ul></div>
    <div><div class="box"><b>המטרה</b><p>${esc(p.goal)}</p></div><div class="box"><b>מה זה נותן לך</b><p>${esc(p.gives)}</p></div><div class="box"><b>גמור כש...</b><p>${esc(p.done)}</p></div>${p.dep?`<div class="box dep"><b>תלות</b><p>${esc(p.dep)}</p></div>`:''}</div>`;
 }
 PH.forEach((_,i)=>$('st'+i).onclick=()=>show(i));
 show(0);
-requestAnimationFrame(()=>setTimeout(()=>$('fill').style.width='6%',200));
+requestAnimationFrame(()=>setTimeout(()=>$('fill').style.width='11%',200));
 
 const PHIL=[
  ['מקור אמת אחד','כל מספר מחושב במקום אחד, וכל המוצרים קוראים אותו.'],
