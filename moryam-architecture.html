@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מפת סביבת העבודה של מור ים</title>
+<meta name="claude:search" content="הדמיה מונפשת בעברית של ארכיטקטורת סביבת עבודה לחברה: שש קומות ממקורות נתונים ועד אנשים, עם נקודות שעולות בין הקומות, שעונים של אוטומציות, עץ תיקיות נפתח בסגנון מפת חשיבה, והשוואה בין שלוש וריאציות של ארגון מאגרי קוד.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#12151b,#eef1f5);--soft:light-dark(#5b6270,#a3abb8);--card:light-dark(#f4f6f8,#171c24);--dark:light-dark(#12151b,#e9edf3);
+--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--purple:#7c3aed;--teal:#0f9fb4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:800;margin:0 0 10px}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin:0 0 8px;font-weight:800}
+.lead{margin:0 0 16px;color:var(--soft);max-width:66ch}
+.scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:14px 0 0}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;padding:8px 16px;border-radius:999px;background:var(--card)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;color:var(--soft);margin:6px 0 18px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-left:6px}
+.st-live{background:var(--green)}.st-build{background:var(--amber)}.st-plan{background:transparent;border:2.5px dashed var(--soft)}
+/* layers */
+.stack{display:grid;gap:0}
+.layer{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center;border-radius:22px;padding:14px 16px;color:#fff}
+@media(max-width:700px){.layer{grid-template-columns:minmax(0,1fr)}}
+.layer h3{margin:0;font-size:21px;line-height:1.15}
+.layer small{display:block;font-size:14px;opacity:.9;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;color:#12151b;border-radius:12px;padding:6px 12px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:8px;border:2.5px solid transparent;transition:transform .3s}
+.chip.plan{background:transparent;color:#fff;border:2.5px dashed rgba(255,255,255,.8)}
+.chip b{width:10px;height:10px;border-radius:50%;flex:none}
+.chip .clock{width:18px;height:18px;flex:none}
+.chip.tick{transform:scale(1.06)}
+.lane{height:46px;position:relative;overflow:hidden}
+.lane span{position:absolute;bottom:-14px;width:12px;height:12px;border-radius:50%;animation:up 2.4s linear infinite}
+@keyframes up{from{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:translateY(-60px);opacity:0}}
+.hand{transform-origin:9px 9px;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.L6{background:#12151b}.L5{background:var(--red)}.L4{background:var(--purple)}.L3{background:var(--teal)}.L2{background:var(--green)}.L1{background:#5b6270}
+:root[data-theme=dark] .L6{background:#2a3140}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .L6{background:#2a3140}}
+.rule{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rule div{background:var(--card);border-radius:16px;padding:14px 16px}
+.rule strong{display:block;font-size:18px}
+.rule span{color:var(--soft);font-size:15px}
+/* tree */
+.trees{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+@media(max-width:860px){.trees{grid-template-columns:minmax(0,1fr)}}
+.tree ul{list-style:none;margin:0;padding:0 26px 0 0;border-right:3px solid var(--line,#cfd5dd)}
+.tree>ul{border:0;padding:0}
+.tree li{margin:6px 0;position:relative}
+.tree ul ul li::before{content:"";position:absolute;right:-26px;top:22px;width:20px;border-top:3px solid #cfd5dd}
+.tree summary,.tree .leaf{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;cursor:pointer;font-weight:700;min-height:44px;list-style:none}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary{background:var(--c,var(--dark));color:#fff}
+.tree summary::after{content:"+";font-size:20px;line-height:1;margin-right:4px}
+.tree details[open]>summary::after{content:"−"}
+.tree .leaf{background:var(--card);cursor:default}
+.tree .leaf em{font-style:normal;font-weight:400;color:var(--soft);font-size:15px}
+.tree details>ul{animation:grow .35s ease-out}
+@keyframes grow{from{opacity:0;transform:translateY(-6px)}}
+.repos{display:grid;gap:12px}
+.repo{border-radius:18px;padding:14px 16px;background:var(--card);border-right:8px solid var(--c)}
+.repo h3{margin:0;font-size:19px}
+.repo p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:999px;border:3px solid var(--dark);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* clocks */
+.autos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.auto{border-radius:18px;padding:16px;background:var(--card);display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:start}
+.auto svg{width:54px;height:54px}
+.auto h3{margin:0;font-size:18px}
+.auto p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:8px;padding:1px 8px;margin-top:6px}
+/* variations */
+.vars{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.var{border-radius:22px;padding:18px;background:var(--card);border:3px solid transparent}
+.var.best{border-color:var(--green)}
+.var h3{margin:0 0 4px;font-size:21px}
+.var .badge{display:inline-block;background:var(--green);color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:2px 12px;margin-bottom:6px}
+.var svg{width:100%;height:auto;margin:6px 0}
+.var ul{margin:6px 0 0;padding:0 1.1em 0 0;font-size:15px;display:grid;gap:4px}
+.small{font-size:14px;color:var(--soft);margin-top:10px}
+@media(prefers-reduced-motion:reduce){.lane span,.hand,.tree details>ul{animation:none}.lane span{opacity:1;bottom:16px}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+  <h1>מור ים מלמעלה: שש קומות, ולכל דבר קומה אחת</h1>
+  <p class="lead">ככה ארכיטקט מסתכל על החברה. הנתונים נכנסים למטה ועולים קומה אחרי קומה עד לאנשים. כל מספר מחושב פעם אחת, באמצע, וכל המוצרים קוראים את אותו מספר.</p>
+  <div class="legend"><span><i class="st-live"></i>פועל היום</span><span><i class="st-build"></i>בבנייה</span><span><i class="st-plan"></i>מתוכנן או מוצע</span></div>
+
+  <div class="stack" id="stack"></div>
+
+  <div class="rule">
+    <div><strong>מקור אמת אחד</strong><span>"מכירות לסניף" מחושבות פעם אחת בקומה 3, ו-Field, הדשבורד וההתראות קוראים אותו מספר.</span></div>
+    <div><strong>קוראים בלבד מלמטה</strong><span>שום דבר לא כותב בחזרה לחשבשבת או למוביליטי בלי החלטה מפורשת.</span></div>
+    <div><strong>אדם מאשר בסוף</strong><span>אוטומציות ממליצות ומדווחות. הזמנה, כסף ושינויים במסד הנתונים עוברים דרכך.</span></div>
+  </div>
+
+  <nav class="scroll" aria-label="קישורים לחלקים">
+    <a href="#tree">עץ התיקיות</a><a href="#autos">איפה רצות אוטומציות</a><a href="#vars">שלוש וריאציות</a>
+  </nav>
+</div></section>
+
+<section class="band" id="tree" style="background:var(--card)"><div class="wrap">
+  <h2>עץ התיקיות: מוצרים נפרדים ומוח מרכזי אחד</h2>
+  <p class="lead">לחץ על כל ענף כדי לפתוח אותו. משמאל: איזה מאגר עושה מה.</p>
+  <div class="trees">
+    <div>
+      <div class="ctl"><button id="openAll">פתח הכול</button><button id="closeAll">סגור הכול</button></div>
+      <div class="tree" id="treeBox"></div>
+    </div>
+    <div class="repos" id="repos"></div>
+  </div>
+</div></section>
+
+<section class="band" id="autos"><div class="wrap">
+  <h2>איפה רצות אוטומציות, ומתי</h2>
+  <p class="lead">מעט אוטומציות, וכל אחת עם תפקיד ברור. ‏Make מטפל בצינורות מהירים, ו-Claude בענן במה שצריך חישוב ושיקול דעת.</p>
+  <div class="autos" id="autoList"></div>
+  <p class="small">הזמנים הם הצעה. כל הרצה של Claude נספרת במכסה של התוכנית, ולכן לילה אחד או 2–3 פעמים בשבוע, ולא כל שעה.</p>
+</div></section>
+
+<section class="band" id="vars" style="background:var(--card)"><div class="wrap">
+  <h2>שלוש דרכים לארגן את זה</h2>
+  <p class="lead">שלושתן עובדות. ההבדל הוא כמה זה מתאים לאיך שאתה עובד, עם Lovable ועם Claude.</p>
+  <div class="vars" id="varList"></div>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CLOCK='<svg class="clock" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><line class="hand" x1="9" y1="9" x2="9" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const SC={live:'var(--green)',build:'var(--amber)',plan:null};
+
+const LAYERS=[
+ {k:'L6',h:'6. אנשים',s:'מי משתמש',c:'#12151b',items:[['מנכ"ל','live'],['סוכני שטח','live'],['לוגיסטיקה','live'],['רכש','live'],['הנהלת חשבונות','live'],['לקוחות וחנויות','live']]},
+ {k:'L5',h:'5. אוטומציות וסוכנים',s:'רצים לבד לפי שעון',c:'var(--red)',items:[['התראות הזמנה + סוכן לומד','build',1],['בדיקת בריאות לגשר','plan',1],['סיכום ערב','live',1],['מייל הזמנה, ‏Make, גיליון','live'],['מנהל פרויקטים (Airtable)','live',1],['קו תוכן ו-SEO','plan',1]]},
+ {k:'L4',h:'4. מוצרים',s:'מה שאנשים רואים',c:'var(--purple)',items:[['Field: אפליקציית הסוכנים','build'],['moryam.online: קטלוג והזמנות','live'],['בוט האתר','build'],['טופס פתיחת לקוח','live'],['דשבורד מנכ"ל','build'],['שירות לקוחות','plan']]},
+ {k:'L3',h:'3. חישובים משותפים',s:'כל מספר נולד פה פעם אחת',c:'var(--teal)',items:[['מכירות לסניף ולסוכן','plan'],['קצב מול שנה שעברה','plan'],['סניפים רדומים','plan'],['עונתיות וחגים','plan'],['הזמנה מוצעת','plan'],['ספר החוקים של ההתראות','build']]},
+ {k:'L2',h:'2. שכבת נתונים',s:'Supabase: המחסן',c:'var(--green)',items:[['moryam-data: מראה של חשבשבת','build'],['moryam-catalog','live'],['field','live'],['moryam-onboarding','live']]},
+ {k:'L1',h:'1. מקורות',s:'מאיפה הנתונים מגיעים',c:'#5b6270',items:[['חשבשבת, דרך הגשר','build'],['מוביליטי (טאבלטים)','live'],['אור שר (מלאי)','live'],['גיליון ההתראות','live'],['Storenext','plan']]}
+];
+$('stack').innerHTML=LAYERS.map((L,i)=>{
+  const chips=L.items.map(([t,st,clk])=>`<span class="chip${st==='plan'?' plan':''}">${SC[st]?`<b style="background:${SC[st]}"></b>`:''}${clk?CLOCK:''}${esc(t)}</span>`).join('');
+  const lane=i<LAYERS.length-1?`<div class="lane" aria-hidden="true">${[12,30,48,66,84].map((x,j)=>`<span style="right:${x}%;background:${LAYERS[i+1].c};animation-delay:${(j*0.47+i*0.2).toFixed(2)}s"></span>`).join('')}</div>`:'';
+  return `<div class="layer ${L.k}"><div><h3>${esc(L.h)}</h3><small>${esc(L.s)}</small></div><div class="chips">${chips}</div></div>${lane}`;
+}).join('');
+
+/* tree */
+const T={n:'סביבת העבודה של מור ים',c:'#12151b',k:[
+ {n:'moryam-core: המוח',c:'var(--red)',k:[
+   {l:'CLAUDE.md',e:'חוקי הבית לכל סשן'},
+   {n:'docs: תיעוד',c:'#5b6270',k:[{l:'map.md',e:'מפת המערכת (הדף הזה)'},{l:'decisions.md',e:'יומן החלטות: מה, מתי ולמה'},{l:'glossary.md',e:'מילון: חשבונית ריכוז, 542, ‏100-...'},{l:'people.md',e:'מי אחראי על מה'}]},
+   {n:'data: שכבת הנתונים',c:'var(--green)',k:[{l:'views/',e:'התצוגות המשותפות ב-moryam-data'},{l:'checks/',e:'בדיקות: שורות, תאריכים, חוסרים'}]},
+   {n:'logic: חישובים משותפים',c:'var(--teal)',k:[{l:'sales_pace',e:'קצב מול שנה שעברה'},{l:'dormancy',e:'סניפים רדומים'},{l:'seasonality',e:'עונות וחגים'},{l:'suggested_order',e:'הזמנה מוצעת לסניף'}]},
+   {n:'automations: מה שרץ לבד',c:'var(--red)',k:[
+     {n:'reorder-alert',c:'var(--amber)',k:[{l:'forecast',e:'החישוב הקבוע'},{l:'rules-book.md',e:'ספר החוקים'},{l:'products/',e:'תעודת זהות לכל מוצר מיוחד'},{l:'rounds/',e:'סבב לכל תאריך: תחזית מול בפועל'}]},
+     {l:'bridge-check',e:'בדיקת הגשר בכל לילה'},{l:'evening-summary',e:'סיכום הערב'}]},
+   {n:'agents: סוכנים',c:'var(--purple)',k:[{l:'purchasing-agent',e:'עם זיכרון בקבצים'},{l:'site-bot',e:'הידע של בוט האתר'}]},
+   {l:'reports/',e:'דוחות שנוצרו, לפי תאריך'}]},
+ {n:'field: אפליקציית הסוכנים',c:'var(--purple)',k:[{l:'CLAUDE.md',e:'ההחלטות של Field'},{l:'src/',e:'הקוד, מסונכרן עם Lovable'},{l:'supabase/',e:'מבנה הטבלאות'}]},
+ {n:'moryam-online: קטלוג והזמנות',c:'var(--purple)',k:[{l:'CLAUDE.md',e:'מחירים רק ללקוחות מחוברים ועוד'},{l:'src/',e:'מסונכרן עם Lovable'}]},
+ {n:'onboarding: טופס לקוח',c:'var(--purple)',k:[{l:'CLAUDE.md',e:''},{l:'src/',e:'מסונכרן עם Lovable'}]},
+ {n:'מחוץ לקוד',c:'#5b6270',k:[{l:'Drive: מור ים',e:'מסמכים, הקלטות, מצגות'},{l:'Airtable',e:'לוח המשימות'},{l:'Make',e:'צינורות מהירים'},{l:'Higgsfield / ElevenLabs',e:'תוכן ושיווק, בצ\'אט'}]}
+]};
+function node(x,top){
+  if(x.l)return `<li><span class="leaf">${esc(x.l)}${x.e?` <em>${esc(x.e)}</em>`:''}</span></li>`;
+  return `<li><details${top?' open':''}><summary style="--c:${x.c}">${esc(x.n)}</summary><ul>${x.k.map(k=>node(k)).join('')}</ul></details></li>`;
+}
+$('treeBox').innerHTML=`<ul>${node(T,true)}</ul>`;
+$('openAll').onclick=()=>document.querySelectorAll('#treeBox details').forEach(d=>d.open=true);
+$('closeAll').onclick=()=>document.querySelectorAll('#treeBox details').forEach((d,i)=>d.open=i===0);
+
+const REPOS=[
+ {h:'moryam-core',c:'var(--red)',p:'המוח: חישובים, אוטומציות, סוכנים, ספר החוקים ותיעוד. עובדים עליו רק ב-Claude Code.'},
+ {h:'field',c:'var(--purple)',p:'מסונכרן עם Lovable. עיצוב גדול ב-Lovable, תיקונים ולוגיקה ב-Claude Code.'},
+ {h:'moryam-online',c:'var(--purple)',p:'אותו דבר: האתר והקטלוג.'},
+ {h:'onboarding',c:'var(--purple)',p:'אותו דבר: טופס פתיחת לקוח.'},
+ {h:'הכלל',c:'var(--teal)',p:'חישוב שיותר ממוצר אחד צריך הולך ל-core. מוצר רק מציג.'}
+];
+$('repos').innerHTML=REPOS.map(r=>`<div class="repo" style="--c:${r.c}"><h3>${esc(r.h)}</h3><p>${esc(r.p)}</p></div>`).join('');
+
+/* automations */
+const AUT=[
+ {h:'התראות הזמנה',w:'אחרי כל עדכון של הגיליון (2–3 בשבוע)',p:'תחזית, השוואה לסבב הקודם, והצעה לחוק חדש לאישורך.',st:'build',who:'Claude בענן'},
+ {h:'בדיקת הגשר',w:'כל לילה',p:'שורות, תאריך אחרון וחוסרים ב-moryam-data. בעיה נכנסת לסיכום הערב.',st:'plan',who:'Claude בענן'},
+ {h:'סיכום ערב',w:'כל ערב',p:'סיכום אחד של כל מה שקרה. בלי הודעות באמצע היום.',st:'live',who:'Claude'},
+ {h:'הזמנה מהאתר',w:'מיד כשמגיע מייל',p:'מייל, שורה בגיליון ועדכון. צינור מהיר בלי מחשבה.',st:'live',who:'Make'},
+ {h:'לוח המשימות',w:'כל בוקר',p:'מנהל הפרויקטים מעדכן איפה כל פרויקט עומד.',st:'live',who:'Claude + Airtable'},
+ {h:'עדכון מלאי בקטלוג',w:'בערך פעם בשבוע',p:'נשאר ידני דרך Chrome. הסיסמה של מוביליטי לא נכנסת לענן.',st:'live',who:'אתה + Claude ב-Chrome'}
+];
+$('autoList').innerHTML=AUT.map(a=>{const col=SC[a.st]||'var(--soft)';return `<div class="auto"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="23" fill="none" stroke="${col}" stroke-width="5"/><line class="hand" style="transform-origin:27px 27px" x1="27" y1="27" x2="27" y2="12" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="27" r="4" fill="var(--ink)"/></svg><div><h3>${esc(a.h)}</h3><p><b>${esc(a.w)}</b> · ${esc(a.who)}</p><p>${esc(a.p)}</p></div></div>`}).join('');
+
+/* variations */
+const box=(x,y,w,h,c,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c}"/><text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${t}</text>`;
+const VARS=[
+ {h:'א. בית אחד גדול',sub:'Monorepo',svg:box(20,20,260,110,'#12151b','')+box(36,46,70,30,'var(--purple)','field')+box(116,46,70,30,'var(--purple)','site')+box(196,46,70,30,'var(--purple)','form')+box(36,86,230,30,'var(--red)','core'),
+  pro:['הכול במקום אחד','כללים משותפים לכולם'],con:['לא מסתדר עם Lovable, שרוצה מאגר לכל פרויקט']},
+ {h:'ב. מוצרים נפרדים + מוח מרכזי',sub:'ההמלצה שלי',best:1,svg:box(100,20,100,40,'var(--red)','core')+box(20,96,74,34,'var(--purple)','field')+box(113,96,74,34,'var(--purple)','site')+box(206,96,74,34,'var(--purple)','form')+'<path d="M150 60 V80 M57 80 H243 M57 80 V96 M150 80 V96 M243 80 V96" stroke="var(--ink)" stroke-width="3" fill="none"/>',
+  pro:['מתאים בדיוק ל-Lovable ולאיך שאתה עובד','מקום ברור לכל דבר'],con:['צריך משמעת: חישוב משותף הולך ל-core']},
+ {h:'ג. הכול בשרת',sub:'Data-first',svg:box(20,20,260,64,'var(--green)','Supabase: נתונים + חישובים + שעון')+box(20,96,74,34,'var(--purple)','field')+box(113,96,74,34,'var(--purple)','site')+box(206,96,74,34,'var(--purple)','form'),
+  pro:['רץ על שרת שכבר משלמים עליו','כולם קוראים את אותם מספרים'],con:['הכי קשה לך לקרוא ולהבין מה קורה','פחות מתאים ללמוד ממנו']}
+];
+$('varList').innerHTML=VARS.map(v=>`<div class="var${v.best?' best':''}">${v.best?'<span class="badge">ההמלצה</span>':''}<h3>${esc(v.h)}</h3><div style="color:var(--soft);font-size:15px">${esc(v.sub)}</div><svg viewBox="0 0 300 150" aria-hidden="true">${v.svg}</svg><ul>${v.pro.map(p=>`<li style="color:var(--green)"><span style="color:var(--ink)">${esc(p)}</span></li>`).join('')}${v.con.map(p=>`<li style="color:var(--red)"><span style="color:var(--ink)">${esc(p)}</span></li>`).join('')}</ul></div>`).join('');
+const note=document.createElement('p');note.className='small';note.textContent='בפועל: וריאציה ב\', כשהחישובים המשותפים יושבים כתצוגות מוכנות ב-moryam-data (קצת מ-ג\').';$('varList').after(note);
+
+/* tick the automation chips */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const ch=[...document.querySelectorAll('.L5 .chip')];let i=0;
+  setInterval(()=>{ch.forEach(c=>c.classList.remove('tick'));ch[i%ch.length].classList.add('tick');i++;},1200);
+}
+}
+</script>
+</body>
+</html>
