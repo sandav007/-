@@ -40,16 +40,19 @@ svg#w{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overf
 .leg span{display:flex;align-items:center;gap:6px}.d{width:10px;height:10px;border-radius:50%;display:inline-block}
 .ans{margin:0 24px 8px;background:#1d2b3a;color:#fff;border-radius:14px;padding:10px 16px;font-size:15.5px;line-height:1.5;display:flex;gap:22px;flex-wrap:wrap}
 .ans div{flex:1;min-width:250px}.ans b{color:#ffd98a}
+.ph{margin:0 24px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}.ph span{padding:6px 14px;border-radius:999px;background:#eef1f4;color:#6b7680;font-weight:600}.ph i{font-style:normal;color:#aab3bb}.ph .done{background:#2e9e5b;color:#fff}.ph .now{background:#e3a02a;color:#fff;animation:pl 1.6s ease-in-out infinite}.ph .sep{margin-inline-start:auto;background:none;color:#d6453d;font-weight:500}@keyframes pl{50%{box-shadow:0 0 0 7px rgba(227,160,42,.25)}}
+@media(prefers-reduced-motion:reduce){.ph .now{animation:none}}
 @media(prefers-reduced-motion:reduce){.n{transition:none}}
 </style></head><body>
 <div id="fit">
-<div class="top"><div><h1>מור ים: איפה אנחנו עומדים ולאן זה הולך</h1><div class="sub">מימין לשמאל: מקורות, הגשר, השרת, המוח בקוד, מה שרץ לבד, מוצרים ואנשים · לפי סריקה מלאה ב-20.12.2026 · לחץ על כל קופסה להסבר</div></div>
+<div class="top"><div><h1>מור ים: איפה אנחנו עומדים ולאן זה הולך</h1><div class="sub">מימין לשמאל: מקורות, הגשר, השרת, המוח בקוד, מה שרץ לבד, מוצרים ואנשים · מעודכן 20.12.2026 בערב · לחץ על כל קופסה להסבר</div></div>
 <div class="tg"><button data-m="0" class="on">מה עובד היום</button><button data-m="1">+ מה בבנייה עכשיו</button><button data-m="2">לאן זה הולך</button></div></div>
 <div class="ans">
- <div><b>איפה אנחנו?</b> שלב הקריאה עובד ויציב: הגשר, המחסן, החישובים המשותפים והדשבורד. היום נוסף "המוח בקוד" ב-GitHub: תדריך, תיעוד וגיבוי של כל ההגדרות של השרת.</div>
- <div><b>לאן זה הולך?</b> קודם בדיקה יומית שנכנסת לסיכום הערב. אחר כך Field יקרא ישירות מהמחסן, לכל הסוכנים. ואז התראות ההזמנה עוברות מהצ'אט לקוד.</div>
+ <div><b>איפה אנחנו?</b> שלב 0 סגור: המוח בקוד ב-main, השרת מגובה, והבדיקה היומית נכנסה לסיכום הערב (ראשונה מחר, 21.12). עומדים בפתח שלב 1: Field.</div>
+ <div><b>לאן זה הולך?</b> עכשיו Field: חיבור ל-GitHub, ואז קריאה ישירה מהמחסן לכל הסוכנים במקום העותק של הבוקר. אחריו התראות ההזמנה עוברות מהצ'אט לקוד.</div>
  <div><b>מה עוד סגור?</b> הכתיבה לחשבשבת. הדלת נשארת סגורה עד שמפתח הגשר יסיים את הניסויים. גם אור שר עוד לא מחובר, ובלי המלאי שלו אין התראות אמיתיות.</div>
 </div>
+<div class="ph"><span class="done">✓ שלב 0 · יסודות</span><i>←</i><span class="now">שלב 1 · Field ◀ אנחנו כאן</span><i>←</i><span>שלב 2 · התראות</span><i>←</i><span>שלב 3 · מוח משותף</span><i>←</i><span>שלב 4 · סוכנים</span><span class="sep">במקביל, אצל מפתח הגשר: ניסויי כתיבה (לפחות שבועיים)</span></div>
 <div id="stage"><svg id="w"></svg>
  <div class="col" id="c1"><div class="ch"><b>1</b>מקורות</div></div>
  <div class="col" id="c2"><div class="ch"><b>2</b>הגשר והדלתות</div></div>
@@ -80,10 +83,10 @@ const N=[
 ["c3","apps:שרתים של האפליקציות","fielddb","field","2,959 הזמנות · סוכן אחד","build","הטבלאות של אפליקציית הסוכנים. כרגע הן מקבלות עותק כל בוקר, לסוכן אחד. היעד: Field יקרא ישירות מהמחסן, ואז לא צריך עותק."],
 ["c3","apps","catdb","moryam-catalog","656 מוצרים · מלאי מ-9.12","sep","השרת של האתר. מלאי ומחירים מתעדכנים ידנית. בעתיד יקבל אותם מהמחסן."],
 ["c3","apps","ondb","onboarding","טופס אחד עד היום","sep","הטופס של פתיחת לקוח. יש בו פרטים רגישים ולא נוגעים בו. שאלה פתוחה: האם הוא בשימוש?"],
-["c4","gh:moryam-core · נשמר מהיום","brief","תדריך CLAUDE.md","13 כללי ברזל","live","כל שיחה חדשה של Claude Code מתחילה ממנו: מי אתה, איך עובדים ומה אסור. נשמר היום בענף נפרד, ויעבור ל-main באישור שלך."],
+["c4","gh:moryam-core · ב-main מ-20.12","brief","תדריך CLAUDE.md","13 כללי ברזל","live","כל שיחה חדשה של Claude Code מתחילה ממנו: מי אתה, איך עובדים ומה אסור. מוזג ל-main באישורך ב-20.12. זו הגרסה הרשמית שכל שיחה קוראת."],
 ["c4","gh","docs","מפה, יומן ומילון","מה קיים, מה הוחלט ולמה","live","שלושה מסמכים שמתעדכנים תוך כדי עבודה. החלטה שמתהפכת לא נמחקת, נוספת רשומה חדשה."],
 ["c4","gh","backup","גיבוי הגדרות השרת","56 טביעות אצבע · מהיום","live","העתק מדויק של כל התצוגות, הפונקציות והתזמונים בשרת, קובץ לכל אחד. אם מישהו ישנה או ימחק משהו, נראה מה ונוכל לשחזר. אין בו נתונים של לקוחות."],
-["c4","gh","daily","בדיקה יומית","משווה את השרת לגיבוי","build","פעם ביום: מה השתנה בשרת. אם משהו השתנה בלי הסבר, תקבל בסיכום הערב שאלה קצרה להעביר למפתח הגשר. לא נוגעת בשרת, רק קוראת."],
+["c4","gh","daily","בדיקה יומית","בסיכום הערב · מ-21.12","live","כל ערב ב-20:47: משווה את השרת ל-56 טביעות האצבע של הגיבוי, ובודק ריענונים, את הגשר ואת ההסגר. ללא שינוי: שורה אחת. שינוי: שורה בעברית עם שאלה מוכנה למפתח הגשר. רק קוראת, לא נוגעת בשרת."],
 ["c4","gh","rules","ספר חוקי ההזמנה","היום בצ'אט וב-Drive","plan","התחזית והחוקים של התראות ההזמנה. יעברו לכאן אחרי Field."],
 ["c4","gh","agents","סוכנים","עובדים לבד, אדם מאשר","plan","השלב האחרון. סוכן שמכין, ממליץ ומחכה לאישור."],
 ["c5","mor:בוקר","a_sync","סנכרון Field · 06:33","מהמחסן ל-Field, סוכן אחד","live","לוקח את ההזמנות של הסוכן מהחישובים המשותפים ומעתיק אותן ל-Field. בודק בדרך: נתונים טריים, שדות חסרים, לקוחות שלא מופו."],
@@ -91,7 +94,7 @@ const N=[
 ["c5","mor","a_tt","דוח TikTok · 07:23","דרך Chrome במחשב שלך","live","רץ רק כשהמחשב שלך פתוח."],
 ["c5","hr:כל שעה, בשקט","a_seo","קו מאמרי SEO","עובד בטבלה, לא שולח הודעות","live","מכין נושא, כותב ומכין תמונות. עוצר אצלך לאישור."],
 ["c5","hr","a_vid","סוכן וידאו","Higgsfield · עם תקרת קרדיטים","live","מכין סיפור, תמונות וטיוטה. עוצר אצלך לאישור בכל שלב."],
-["c5","eve:ערב","a_eve","סיכומי ערב · 20:47","Field, תוכן וכניסות לאתר","live","הודעה אחת בערב במקום הודעות באמצע היום. כאן תיכנס גם הבדיקה היומית של השרת."],
+["c5","eve:ערב","a_eve","סיכומי ערב · 20:47","Field, תוכן וכניסות לאתר","live","הודעה אחת בערב במקום הודעות באמצע היום. מ-21.12 בסוף הסיכום של Field יש גם קטע \"השרת\"."],
 ["c5","mk:Make","m_ord","הזמנות לגיליון","מהאתר, עם מייל","live","כל הזמנה מהאתר נכתבת לגיליון ונשלחת במייל."],
 ["c5","mk","m_post","מאמר לוורדפרס","מאושר עולה כטיוטה","live","מאמר שאישרת עולה לאתר התוכן כטיוטה."],
 ["c5","srv:בתוך השרת","a_ref","ריענון BI","כל שעתיים, 4:00 עד 20:00","live","מרענן את הסיכום החודשי. עוד לא מרענן את שורות ההזמנה."],
@@ -113,7 +116,7 @@ const L=[["hash","door_r",0],["door_r","raw",0],["hash","quar",0],["orsher","doo
 ["clean","backup",0],["core","a_sync",0],["a_sync","fielddb",0],["fielddb","t_field",1],["a_ref","bim",0],["bim","t_bi",0],["bil","t_bi",1],
 ["catdb","t_site",0],["t_site","m_ord",0],["m_ord","p_log",0],["ondb","t_form",0],["t_form","p_cust",0],["t_site","p_cust",0],
 ["t_bi","p_off",0],["t_bi","p_ceo",0],["t_field","p_ag",1],["a_pm","p_you",0],["a_eve","p_you",0],["a_tt","p_you",0],["m_post","t_wp",0],
-["backup","a_eve",1],["clean","t_field",2],["core","rules",2],["rules","t_alert",2],["t_alert","p_log",2],
+["backup","a_eve",0],["clean","t_field",2],["core","rules",2],["rules","t_alert",2],["t_alert","p_log",2],
 ["fielddb","door_w",2],["door_w","hash",4]];
 const G={};N.forEach(([c,g,id,t,s,st,e])=>{const col=document.getElementById(c);let host=col;
  if(g){const[k,title]=g.split(":");if(!G[k]){const box=document.createElement("div");box.className="grp "+k;box.innerHTML=title?`<div class="gt">${title}</div>`:"";col.appendChild(box);G[k]=box}host=G[k]}
