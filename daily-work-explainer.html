@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>איך עובדים ביום יום</title>
+<meta name="claude:search" content="הדמיה מונפשת ופשוטה בעברית שמסבירה איפה עובדים עם Claude ביום יום: חדר ישיבות לצ'אט ומוסך ל-Claude Code. כוללת משחק מיון משימות, סרט קצר של תיקון עיצוב באפליקציה של Lovable דרך GitHub בלי קרדיטים, ותיק פרויקט שנפתח בכל סשן.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#12151b,#eef1f5);--soft:light-dark(#5b6270,#a3abb8);--card:light-dark(#f4f6f8,#171c24);--dark:light-dark(#12151b,#e9edf3);
+--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--purple:#7c3aed}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:800;margin:0 0 10px}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin:0 0 8px;font-weight:800}
+.lead{margin:0 0 18px;color:var(--soft);max-width:64ch}
+.scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin-top:18px}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;padding:8px 16px;border-radius:999px;background:var(--card)}
+button{font:inherit;font-weight:700;min-height:46px;padding:0 18px;border-radius:999px;border:3px solid var(--dark);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* doors */
+.doors{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,3vw,36px);margin-top:10px}
+.door{border-radius:28px;padding:18px;position:relative;min-height:330px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:transform .35s}
+.door.pulse{transform:scale(1.03)}
+.door.chat{background:var(--blue);color:#fff}
+.door.code{background:var(--red);color:#fff}
+.door h3{margin:8px 0 2px;font-size:clamp(22px,2.6vw,30px)}
+.door p{margin:0;font-size:15px;opacity:.92}
+.door svg{width:min(150px,60%);height:auto}
+.land{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:40px;padding-top:12px}
+.land span{background:#fff;color:#12151b;border-radius:10px;padding:4px 10px;font-size:14px;font-weight:700}
+.tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 6px}
+.task{background:var(--amber);color:#12151b;border:0;font-size:16px;border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.task[disabled]{opacity:.25;cursor:default}
+.why{min-height:56px;text-align:center;font-size:19px;font-weight:700;margin:6px auto 0;max-width:760px}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px;font-weight:700;font-size:18px;text-align:center}
+.rule div{padding:12px;border-radius:16px;background:var(--card)}
+.flyer{position:fixed;z-index:9;pointer-events:none;background:var(--amber);color:#12151b;font-weight:700;border-radius:14px;padding:10px 18px;transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .9s}
+/* lovable movie */
+.movie{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+@media(max-width:860px){.movie,.doors{grid-template-columns:minmax(0,1fr)}.door{min-height:0}}
+.counter{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 0}
+.counter div{flex:1 1 200px;border-radius:16px;padding:12px 16px;background:var(--card)}
+.counter b{display:block;font-size:34px;line-height:1.1}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:14px;background:var(--card);border:2px solid transparent;cursor:pointer}
+.steps li.on{border-color:var(--dark)}
+.steps .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800}
+.steps strong{display:block}
+.steps span{color:var(--soft);font-size:15px}
+.ctl{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.ctl button{min-height:44px;font-size:16px}
+#film{width:100%;height:auto;display:block}
+.code{font:600 14px/1.6 ui-monospace,Menlo,Consolas,monospace}
+/* notebook */
+.bag{background:var(--amber);color:#12151b}
+.bag h2{color:#12151b}
+.book{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+@media(max-width:700px){.book{grid-template-columns:minmax(0,1fr)}}
+.page{background:#fff;color:#12151b;border-radius:18px;padding:18px 22px;box-shadow:0 8px 0 rgba(0,0,0,.15);min-height:200px}
+.page ul{margin:8px 0 0;padding:0 1.2em 0 0;display:grid;gap:6px;font-size:17px}
+.page h3{margin:0;font-size:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border-color:#12151b;color:#12151b;min-height:42px}
+.tabs button[aria-pressed=true]{background:#12151b;color:var(--amber)}
+.warn{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.warn div{border-top:6px solid var(--red);padding-top:12px}
+.warn h3{margin:0 0 4px;font-size:20px}
+.warn p{margin:0;color:var(--soft)}
+.small{font-size:14px;color:var(--soft);margin-top:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+  <h1>אותו Claude, שתי דלתות</h1>
+  <p class="lead">בחדר הישיבות מדברים וחושבים. במוסך בונים דברים שנשארים ורצים לבד. לחץ על משימה וראה לאיזו דלת היא הולכת.</p>
+
+  <div class="doors">
+    <div class="door chat" id="dChat">
+      <svg viewBox="0 0 160 120" aria-hidden="true">
+        <rect x="20" y="62" width="120" height="14" rx="7" fill="#fff"/>
+        <rect x="34" y="76" width="8" height="32" fill="#fff"/><rect x="118" y="76" width="8" height="32" fill="#fff"/>
+        <path d="M18 14 h70 a10 10 0 0 1 10 10 v20 a10 10 0 0 1 -10 10 h-46 l-14 12 v-12 h-10 a10 10 0 0 1 -10 -10 v-20 a10 10 0 0 1 10 -10z" fill="#fff"/>
+        <circle cx="40" cy="34" r="5" fill="#0a5cff"/><circle cx="56" cy="34" r="5" fill="#0a5cff"/><circle cx="72" cy="34" r="5" fill="#0a5cff"/>
+        <path d="M150 6 h-40 a8 8 0 0 0 -8 8 v14 a8 8 0 0 0 8 8 h26 l10 9 v-9 h4 a8 8 0 0 0 8 -8 v-14 a8 8 0 0 0 -8 -8z" fill="#ffb400"/>
+      </svg>
+      <h3>חדר הישיבות</h3>
+      <p>הצ'אט הרגיל ב-claude.ai</p>
+      <div class="land" id="lChat"></div>
+    </div>
+    <div class="door code" id="dCode">
+      <svg viewBox="0 0 160 120" aria-hidden="true">
+        <path d="M10 50 L80 10 L150 50 V112 H10Z" fill="#fff"/>
+        <rect x="36" y="58" width="88" height="54" fill="#e6261f" fill-opacity=".25"/>
+        <path d="M36 66 H124 M36 78 H124 M36 90 H124 M36 102 H124" stroke="#e6261f" stroke-width="4"/>
+        <g transform="rotate(-35 118 30)"><rect x="112" y="14" width="10" height="40" rx="4" fill="#ffb400"/><circle cx="117" cy="14" r="11" fill="none" stroke="#ffb400" stroke-width="7"/></g>
+      </svg>
+      <h3>המוסך</h3>
+      <p>Claude Code, עם GitHub והסביבה "moryam"</p>
+      <div class="land" id="lCode"></div>
+    </div>
+  </div>
+
+  <div class="tray" id="tray"></div>
+  <div class="why" id="why" aria-live="polite">לחץ על משימה צהובה</div>
+  <div class="rule">
+    <div style="color:var(--blue)">התוצאה היא מחשבה, תוכן או גלישה? לצ'אט</div>
+    <div style="color:var(--red)">התוצאה היא קוד או משהו שרץ לבד? למוסך</div>
+  </div>
+
+  <nav class="scroll" aria-label="קישורים לחלקים">
+    <a href="#lovable">תיקון עיצוב בלי קרדיטים</a><a href="#bag">תיק הפרויקט</a><a href="#careful">שני דברים לשים לב</a>
+  </nav>
+</div></section>
+
+<section class="band" id="lovable" style="background:var(--card)"><div class="wrap">
+  <h2>איך אני משנה עיצוב ב-Field בלי לשלם קרדיטים ל-Lovable</h2>
+  <p class="lead">הקוד של האפליקציה הוא קבצים. ‏Lovable ו-GitHub מחזיקים את אותם קבצים ומסתנכרנים לבד. אז אני יכול לשנות את הקובץ, ו-Lovable פשוט מקבל אותו.</p>
+  <div class="movie">
+    <svg id="film" viewBox="0 0 900 560" role="img" aria-label="סרט: תיקון צבע כפתור דרך GitHub">
+      <!-- tracks -->
+      <path id="t1" d="M745 150 C 640 70, 560 70, 470 120" fill="none" stroke="var(--red)" stroke-width="10" stroke-linecap="round"/>
+      <path id="t2" d="M420 200 C 400 300, 300 360, 230 330" fill="none" stroke="var(--dark)" stroke-width="10" stroke-linecap="round"/>
+      <!-- garage / claude code -->
+      <g id="gC">
+        <rect x="560" y="140" width="320" height="250" rx="18" fill="#12151b"/>
+        <rect x="560" y="140" width="320" height="34" rx="18" fill="var(--red)"/>
+        <rect x="560" y="158" width="320" height="16" fill="var(--red)"/>
+        <text x="720" y="163" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">המוסך: Claude Code</text>
+        <text class="code" x="860" y="205" text-anchor="end" fill="#8b93a1" direction="ltr" unicode-bidi="plaintext">// src/pages/Home.tsx</text>
+        <text class="code" x="860" y="235" text-anchor="end" fill="#e9edf3" direction="ltr">&lt;Button</text>
+        <text class="code" id="codeLine" x="860" y="262" text-anchor="end" fill="#ffb400" direction="ltr">className="bg-purple-600"</text>
+        <text class="code" x="860" y="289" text-anchor="end" fill="#e9edf3" direction="ltr">&gt; ... &lt;/Button&gt;</text>
+        <g id="camera" opacity="0">
+          <rect x="590" y="318" width="190" height="52" rx="12" fill="var(--green)"/>
+          <text x="685" y="350" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">צילום בדיקה: נראה טוב</text>
+        </g>
+      </g>
+      <!-- github -->
+      <g id="gG">
+        <rect x="370" y="90" width="110" height="110" rx="14" fill="var(--dark)"/>
+        <line x1="425" y1="98" x2="425" y2="192" stroke="var(--bg)" stroke-width="4"/>
+        <circle cx="414" cy="146" r="5" fill="var(--bg)"/><circle cx="436" cy="146" r="5" fill="var(--bg)"/>
+        <text x="425" y="232" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">GitHub</text>
+        <text x="425" y="254" text-anchor="middle" font-size="15" fill="var(--soft)">הארון של הקבצים</text>
+      </g>
+      <!-- phone / lovable -->
+      <g id="gL">
+        <rect x="40" y="120" width="190" height="380" rx="30" fill="#12151b"/>
+        <rect x="52" y="138" width="166" height="344" rx="20" fill="#f6f7f9"/>
+        <rect x="52" y="138" width="166" height="64" rx="20" fill="#f2c94c"/>
+        <rect x="52" y="180" width="166" height="22" fill="#f2c94c"/>
+        <text x="135" y="178" text-anchor="middle" font-size="18" font-weight="800" fill="#12151b">MORYAM</text>
+        <rect x="66" y="218" width="138" height="62" rx="12" fill="#fff"/>
+        <rect x="78" y="232" width="80" height="8" rx="4" fill="#cfd5dd"/><rect x="78" y="250" width="110" height="8" rx="4" fill="#e3e7ec"/>
+        <rect x="66" y="292" width="138" height="62" rx="12" fill="#fff"/>
+        <rect x="78" y="306" width="90" height="8" rx="4" fill="#cfd5dd"/><rect x="78" y="324" width="70" height="8" rx="4" fill="#e3e7ec"/>
+        <rect id="btn" x="66" y="380" width="138" height="48" rx="24" fill="#7c3aed" style="transition:fill .8s"/>
+        <text x="135" y="410" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">הזמנה חדשה</text>
+        <text x="135" y="98" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">Field ב-Lovable</text>
+        <g id="pub" opacity="0"><rect x="70" y="512" width="130" height="40" rx="20" fill="var(--green)"/><text x="135" y="538" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Publish</text></g>
+      </g>
+      <!-- you -->
+      <g id="gY">
+        <circle cx="820" cy="60" r="34" fill="var(--bg)" stroke="var(--dark)" stroke-width="5"/>
+        <circle cx="820" cy="50" r="10" fill="var(--dark)"/><path d="M800 78 Q820 56 840 78Z" fill="var(--dark)"/>
+        <g id="bubble" opacity="0">
+          <rect x="520" y="22" width="250" height="56" rx="16" fill="var(--amber)"/>
+          <text x="645" y="56" text-anchor="middle" font-size="16" font-weight="700" fill="#12151b">"תעשה את הכפתור ירוק"</text>
+        </g>
+      </g>
+      <g id="mdots"></g>
+    </svg>
+    <div>
+      <ol class="steps" id="msteps"></ol>
+      <div class="ctl"><button id="mPlay">השהה</button><button id="mPrev">שלב קודם</button><button id="mNext">שלב הבא</button></div>
+    </div>
+  </div>
+  <div class="counter">
+    <div><span>דרך הצ'אט של Lovable</span><b style="color:var(--purple)">קרדיט על כל בקשה</b></div>
+    <div><span>דרך המוסך ו-GitHub</span><b style="color:var(--green)">0 קרדיטים של Lovable</b></div>
+  </div>
+  <p class="small">"בחינם" זה בלי קרדיטים של Lovable. העבודה שלי נספרת במכסה של תוכנית Claude שלך. לעיצוב גדול של מסך חדש, ‏Lovable עדיין חזק יותר, ושם שווה לשלם.</p>
+</div></section>
+
+<section class="band bag" id="bag"><div class="wrap">
+  <h2>תיק הפרויקט: CLAUDE.md</h2>
+  <p class="lead" style="color:#12151b">בכל מאגר יש תיק. כל סשן חדש מתחיל בזה שאני פותח אותו וקורא. ככה לא מתחילים מאפס.</p>
+  <div class="book">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <rect x="30" y="50" width="140" height="130" rx="22" fill="#12151b"/>
+      <path d="M70 50 V34 a10 10 0 0 1 10 -10 h40 a10 10 0 0 1 10 10 V50" fill="none" stroke="#12151b" stroke-width="10"/>
+      <rect x="48" y="96" width="104" height="36" rx="10" fill="#fff"/>
+      <text x="100" y="120" text-anchor="middle" font-size="17" font-weight="800" fill="#12151b">CLAUDE.md</text>
+    </svg>
+    <div>
+      <div class="tabs" role="group" aria-label="תיקים">
+        <button data-k="field" aria-pressed="true">Field</button>
+        <button data-k="alert" aria-pressed="false">התראות הזמנה</button>
+        <button data-k="site" aria-pressed="false">moryam.online</button>
+      </div>
+      <div class="page" id="page"></div>
+      <p class="small" style="color:#12151b">דוגמה למה שייכנס. את התיק האמיתי אכתוב מההחלטות שלך, ואתה תאשר.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="careful"><div class="wrap">
+  <h2>שני דברים לשים לב</h2>
+  <div class="warn">
+    <div><h3>עבודה אחת בכל פעם</h3><p>לא משנים את אותו מסך גם ב-Lovable וגם במוסך באותו זמן. השינויים יתנגשו.</p></div>
+    <div><h3>במסד הנתונים: קודם אתה רואה</h3><p>כמו היום. כל דבר שנוצר בשרת, אני מראה לך קודם ומחכה לאישור.</p></div>
+  </div>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- sorting game ---------- */
+const TASKS=[
+ {t:'סרטון טיקטוק למוצר',d:'chat',w:'סרטון הוא תוכן. Higgsfield ו-ElevenLabs, בצ\'אט.'},
+ {t:'לשנות צבע כפתור ב-Field',d:'code',w:'זה שינוי בקוד. במוסך, בלי קרדיטים של Lovable.'},
+ {t:'להתייעץ איך להציג לג\'ק',d:'chat',w:'זו מחשבה. מתייעצים בחדר הישיבות.'},
+ {t:'התראות הזמנה כל בוקר',d:'code',w:'זה צריך לרוץ לבד ולזכור. במוסך.'},
+ {t:'לעדכן מלאי מ-Mobility',d:'chat',w:'גלישה ב-Chrome עם הסיסמה שלך. בצ\'אט, לא בענן.'},
+ {t:'מסך הזמנה מוצעת ב-Field',d:'code',w:'בנייה של משהו שנשאר. במוסך.'},
+ {t:'כמה מכרנו ל-AM:PM החודש?',d:'chat',w:'שאלה מהירה על הנתונים. הצ\'אט מספיק.'},
+ {t:'בדיקת הגשר של משה כל לילה',d:'code',w:'רץ לבד לפי לוח זמנים. במוסך.'}
+];
+$('tray').innerHTML=TASKS.map((x,i)=>`<button class="task" id="tk${i}" data-i="${i}">${x.t}</button>`).join('');
+function send(i){
+  const x=TASKS[i],b=$('tk'+i);if(b.disabled)return;
+  const door=$(x.d==='chat'?'dChat':'dCode'),land=$(x.d==='chat'?'lChat':'lCode');
+  const r=b.getBoundingClientRect(),dr=land.getBoundingClientRect();
+  b.disabled=true;$('why').textContent=x.w;$('why').style.color=x.d==='chat'?'var(--blue)':'var(--red)';
+  const done=()=>{const s=document.createElement('span');s.textContent=x.t;land.appendChild(s);door.classList.add('pulse');setTimeout(()=>door.classList.remove('pulse'),350);};
+  if(reduce){done();return;}
+  const f=document.createElement('div');f.className='flyer';f.textContent=x.t;f.style.left=r.left+'px';f.style.top=r.top+'px';document.body.appendChild(f);
+  requestAnimationFrame(()=>{f.style.transform=`translate(${dr.left+dr.width/2-r.left-r.width/2}px,${dr.top-r.top}px) scale(.8)`;f.style.opacity='.4';});
+  setTimeout(()=>{f.remove();done();},900);
+}
+$('tray').querySelectorAll('.task').forEach(b=>b.onclick=()=>send(+b.dataset.i));
+
+/* ---------- lovable movie ---------- */
+const MS=[
+ {t:'אתה מבקש',d:'"תעשה את כפתור ההזמנה ירוק". בדיוק כמו היום.',c:'var(--amber)'},
+ {t:'אני פותח את הקובץ',d:'במוסך אני רואה את הקוד האמיתי של Field ומשנה שורה אחת.',c:'var(--red)'},
+ {t:'אני מריץ ומצלם',d:'מפעיל את האפליקציה על שולחן העבודה בענן ומצלם מסך, לבדוק שזה נראה טוב לפני ששומרים.',c:'var(--green)'},
+ {t:'שומר בארון',d:'השינוי נשמר ב-GitHub.',c:'var(--dark)'},
+ {t:'Lovable מקבל לבד',d:'תוך שניות הכפתור ירוק גם אצלך ב-Lovable. אף קרדיט לא ירד.',c:'var(--purple)'},
+ {t:'אתה לוחץ Publish',d:'אתה מסתכל, ואם אהבת, לוחץ Publish ב-Lovable והסוכנים רואים.',c:'var(--green)'}
+];
+$('msteps').innerHTML=MS.map((s,i)=>`<li data-i="${i}"><b class="n" style="background:${s.c}">${i+1}</b><div><strong>${s.t}</strong><span>${s.d}</span></div></li>`).join('');
+$('msteps').querySelectorAll('li').forEach(li=>li.onclick=()=>mgo(+li.dataset.i));
+let ms=0,mplay=!reduce,mt0=performance.now(),MSTEP=3400,mdots=[];
+const OLD='className="bg-purple-600"',NEW='className="bg-green-600"';
+function mgo(i){
+  ms=(i+MS.length)%MS.length;mt0=performance.now();
+  $('msteps').querySelectorAll('li').forEach((li,k)=>li.classList.toggle('on',k===ms));
+  $('bubble').setAttribute('opacity',ms===0?1:0);
+  $('codeLine').textContent=ms>=1?NEW:OLD;
+  $('codeLine').setAttribute('fill',ms>=1?'#3fd18a':'#ffb400');
+  $('camera').setAttribute('opacity',ms===2?1:0);
+  $('btn').setAttribute('fill',ms>=4?'#00a05a':'#7c3aed');
+  $('pub').setAttribute('opacity',ms===5?1:0);
+  ['gY','gC','gG','gL'].forEach(id=>$(id).style.opacity=1);
+  $('mdots').innerHTML='';mdots=[];
+  const p=ms===3?'t1':ms===4?'t2':null;
+  if(p)for(let j=0;j<3;j++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',10);c.setAttribute('fill',ms===3?'var(--red)':'var(--purple)');c.setAttribute('stroke','var(--bg)');c.setAttribute('stroke-width',4);$('mdots').appendChild(c);mdots.push({el:c,path:$(p),lag:j*.12});}
+  mdraw(performance.now());
+}
+function mdraw(now){
+  const f=Math.min(1,(now-mt0)/(MSTEP*.8));
+  mdots.forEach(d=>{const l=Math.max(0,Math.min(1,f-d.lag)),L=d.path.getTotalLength(),pt=d.path.getPointAtLength(l*L);d.el.setAttribute('cx',pt.x);d.el.setAttribute('cy',pt.y);d.el.style.opacity=f-d.lag>=0?1:0;});
+}
+function mloop(now){if(mplay){mdraw(now);if(now-mt0>MSTEP)mgo(ms+1);}requestAnimationFrame(mloop);}
+$('mPlay').onclick=()=>{mplay=!mplay;$('mPlay').textContent=mplay?'השהה':'הפעל';mt0=performance.now();};
+$('mNext').onclick=()=>mgo(ms+1);$('mPrev').onclick=()=>mgo(ms-1);
+if(!mplay)$('mPlay').textContent='הפעל';
+mgo(0);requestAnimationFrame(mloop);
+
+/* ---------- notebook ---------- */
+const BOOK={
+ field:{h:'Field: אפליקציית הסוכנים',l:['סוכן מזמין רק לסניפים שלו','ההזמנה נשלחת במייל לירון','מינימום 1,200 ₪ הוא יעד, לא חסימה','התוכן קדוש: לא ממציאים נתונים ולא משנים תוויות','לא יוצרים כלום בשרת בלי אישור של דוד']},
+ alert:{h:'התראות הזמנה',l:['ממליצים, ואדם מאשר בסוף','קוראים בלבד מהפורטל של אור שר ומגיליון ההתראות','ספר החוקים: כל חוק עם תאריך וסיבה','כל סבב נשמר עם תאריך: תחזית מול מה שהוזמן בפועל','לשים לב לעונות ולחגים (מרקים בחורף)']},
+ site:{h:'moryam.online',l:['הקטלוג ואתר ההזמנות הם אותו אתר','מחירים רק ללקוחות מחוברים','מוצר שאזל: מסומן באדום ולא מוסתר','חיפוש סלחני בעברית','עד 5 הזמנות אורח ביום']}
+};
+function showBook(k){
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  const p=$('page');p.textContent='';const h=document.createElement('h3');h.textContent=BOOK[k].h;const u=document.createElement('ul');
+  BOOK[k].l.forEach(x=>{const li=document.createElement('li');li.textContent=x;u.appendChild(li);});p.append(h,u);
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showBook(b.dataset.k));
+showBook('field');
+}
+</script>
+</body>
+</html>
